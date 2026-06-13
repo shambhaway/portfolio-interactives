@@ -1,0 +1,598 @@
+<!--
+SHAMBHAVI PANDEY — CEGID CASE STUDY — PART 2 (Interactive Matrix)
+Paste into HTML Embed on /projects/cegid-brand-transformation
+Stacks below Part 1. Width 1fr Fill, Height Fit.
+Page frame: Height Fit, Overflow Visible.
+-->
+<style>
+:root{--red:#C41E3A;--bg:#FAF9F6;--s2:#F3F1EB;--b:rgba(13,13,18,.09);--ba:rgba(196,30,58,.2);--t1:#0D0D12;--t2:#48444F;--tm:#9792A0;--gold:#A8721F;--teal:#0B8A7E;--purple:#5B4FCF;--blue:#2D6A9F;--green:#4A8C5C;--mag:#7B2CBF}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+.hdr{border-bottom:1px solid var(--b);background:#fff;z-index:50}
+.hdr-in{max-width:1280px;margin:0 auto;padding:14px 48px;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:14px}
+.brand-ico{width:28px;height:28px;background:var(--red);border-radius:2px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;font-family:'DM Mono',monospace}
+.brand-sub{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--tm)}
+.brand-ttl{font-size:13px;font-weight:600}
+.btn-r{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;background:transparent;border:1px solid var(--b);border-radius:3px;cursor:pointer;color:var(--tm);transition:all .2s}
+.btn-r:hover{border-color:var(--red);color:var(--red)}
+.mx{max-width:1280px;margin:0 auto;padding:0 48px}
+.intro{padding:40px 0 20px}
+.ml{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--tm);margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.ml::after{content:'';flex:1;height:1px;background:rgba(196,30,58,.15)}
+h2{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4vw,52px);font-weight:300;line-height:1.1;letter-spacing:-0.01em;margin-bottom:24px}
+h2 em{font-style:italic;color:var(--red)}
+p{color:#48444F;max-width:62ch;margin-bottom:16px;line-height:1.7}
+.exp-tog{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:transparent;border:0;color:var(--red);cursor:pointer;padding:0;margin-top:12px;display:flex;align-items:center;gap:6px}
+.exp-pan{margin-top:14px;padding:20px;background:#fff;border:1px solid var(--b);border-radius:4px;display:none;gap:20px}
+.exp-pan.open{display:grid;grid-template-columns:repeat(3,1fr)}
+.ed .dn{font-family:'DM Mono',monospace;font-size:11px;color:var(--red);margin-bottom:6px}
+.ed .dt{font-size:12px;font-weight:600;margin-bottom:6px}
+.ed .dd{font-size:11.5px;color:var(--t2);line-height:1.55}
+.pbar{padding:0 0 24px}.ptrk{display:flex;gap:3px;margin-bottom:6px}
+.pseg{flex:1;height:3px;border-radius:2px;background:rgba(13,13,18,.08);transition:background .3s}
+.pseg.a{background:var(--red)}
+.plbl{font-family:'DM Mono',monospace;font-size:10px;color:var(--tm);letter-spacing:.05em}
+.mf{background:#fff;border:1px solid var(--b);border-radius:4px;overflow:hidden;margin-bottom:48px}
+.sr{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--b)}
+.sc{padding:16px 16px 12px;border-right:1px solid var(--b)}.sc:last-child{border-right:0}
+.cl{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--tm);margin-bottom:10px}
+.sb{display:inline-block;padding:6px 12px;margin:0 4px 6px 0;background:var(--s2);border:1px solid rgba(13,13,18,.05);border-radius:3px;font-size:12px;font-family:'Manrope',sans-serif;color:var(--t2);cursor:pointer;transition:all .12s;text-align:left;line-height:1.3;white-space:nowrap}
+.sb:hover{border-color:rgba(13,13,18,.15)}
+.sb.ar{background:rgba(196,30,58,.10);border-color:rgba(196,30,58,.2);color:var(--red);font-weight:600}
+.sb.at{background:rgba(11,138,126,.08);border-color:rgba(11,138,126,.25);color:var(--teal);font-weight:600}
+.sb.ag{background:rgba(168,114,31,.06);border-color:rgba(168,114,31,.25);color:var(--gold);font-weight:600}
+.sb.ad{background:rgba(13,13,18,.05);border-color:rgba(13,13,18,.15);color:var(--t1);font-weight:600}
+.sb .sd{display:none}
+.cbar{padding:16px;border-bottom:1px solid var(--b);background:#FAFAF8;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cbar .bl{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--tm);white-space:nowrap;display:flex;align-items:center;gap:6px}
+.cbar .bl .dot{color:var(--red)}
+.capb{padding:8px 14px;background:#fff;border:1px solid var(--b);border-radius:3px;font-size:12px;font-family:'Manrope',sans-serif;color:var(--t2);cursor:pointer;transition:all .12s;white-space:nowrap}
+.capb:hover{border-color:rgba(13,13,18,.2)}
+.ppbar{padding:12px 16px;border-bottom:1px solid var(--b);display:flex;align-items:center;gap:14px;background:#FAFAF8}
+.ppbar .bl{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--tm);white-space:nowrap}
+.ppb{padding:5px 12px;background:transparent;border:1px solid var(--b);border-radius:3px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--tm);cursor:pointer;transition:all .12s}
+.ppb:hover{border-color:rgba(11,138,126,.3);color:var(--teal)}
+.ppb.a{background:rgba(11,138,126,.08);border-color:rgba(11,138,126,.3);color:var(--teal)}
+.oz{padding:28px 20px}
+.od{text-align:center;padding:36px 20px}
+.od h3{font-family:'Cormorant Garamond',serif!important;font-size:20px!important;font-weight:300!important;color:var(--tm)!important;margin-bottom:10px}
+.od p{font-family:'Manrope',sans-serif!important;font-size:13px!important;color:var(--tm)!important;max-width:480px;margin:0 auto;line-height:1.55!important;font-weight:400!important}
+.odots{display:flex;justify-content:center;gap:3px;margin-top:24px;opacity:.3}
+.odots span{display:block;width:5px;border-radius:1px;background:var(--red)}
+.ol{display:none;animation:fu .35s ease}.ol.v{display:block}
+.ip{display:flex;align-items:center;gap:6px;margin-bottom:24px;flex-wrap:wrap}
+.ip .ipl{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--tm)}
+.ipd{height:1px;width:12px;background:rgba(13,13,18,.1)}
+.ipt{padding:3px 8px;border-radius:2px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.04em;text-transform:uppercase;display:inline-block}
+.ipc{color:var(--red);font-size:11px;font-weight:300}
+.og{display:grid;grid-template-columns:5fr 3fr;gap:24px}
+.sh{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.sh::after{content:'';flex:1;height:1px}
+.sh.r{color:var(--red)}.sh.r::after{background:rgba(196,30,58,.12)}
+.sh.g{color:var(--gold)}.sh.g::after{background:rgba(168,114,31,.12)}
+.sh.t{color:var(--teal)}.sh.t::after{background:rgba(11,138,126,.12)}
+.sh.p{color:var(--purple)}.sh.p::after{background:rgba(91,79,207,.12)}
+.sh.b{color:var(--blue)}.sh.b::after{background:rgba(45,106,159,.12)}
+.body-text{font-family:'Manrope',sans-serif!important;font-size:15px!important;line-height:1.7!important;color:var(--t1)!important;margin-bottom:16px;font-weight:400!important}
+.body-sm{font-family:'Manrope',sans-serif!important;font-size:13px!important;line-height:1.65!important;color:var(--t2)!important;font-weight:400!important}
+.box{border:1px solid var(--b);border-radius:4px;padding:16px;margin-bottom:14px;background:#fff}
+.box-fill{background:var(--s2);border:1px solid rgba(13,13,18,.05);border-radius:4px;padding:16px;margin-bottom:14px}
+.box-accent{border-left:2px solid}
+.box .bx-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.narr-card{background:#fff;border:1px solid var(--b);border-radius:3px;padding:24px;margin-bottom:18px;border-left:2px solid var(--red)}
+.narr-card .nc-label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+.narr-card .nc-text{font-family:'Cormorant Garamond',serif!important;font-size:20px!important;line-height:1.45!important;color:var(--t1)!important;font-weight:300!important;font-style:italic!important}
+.narr-card .nc-sub{font-size:13px;color:var(--tm);margin-top:14px;line-height:1.5;padding-top:12px;border-top:1px solid var(--b)}
+.stak{display:grid;grid-template-columns:auto 1fr;gap:12px;margin-bottom:16px;padding:14px 16px;border:1px solid var(--b);border-radius:4px;border-left:2px solid var(--gold)}
+.stak-icon{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px}
+.stak-info .si-role{font-size:13px;font-weight:600;margin-bottom:2px}
+.stak-info .si-stakes{font-size:13px;color:var(--t2);line-height:1.55}
+.stak-info .si-prox{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;margin-top:6px;padding:3px 8px;display:inline-block;border-radius:2px}
+.ro{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.rc{border-left:2px solid;padding-left:14px}
+.rc.rk{border-color:var(--red)}.rc.op{border-color:var(--teal)}
+.rc .rl{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.rc.rk .rl{color:var(--red)}.rc.op .rl{color:var(--teal)}
+.ri{font-size:13px;color:var(--t2);margin-bottom:4px;display:flex;align-items:flex-start;gap:5px}
+.ri .mk{font-size:7px;margin-top:4px;flex-shrink:0}
+.crec{border:1px solid var(--b);border-radius:4px;padding:14px;margin-bottom:8px;background:#fff;border-left:3px solid}
+.crec .cr-title{font-size:14px;font-weight:600;color:var(--t1);margin-bottom:4px;line-height:1.35}
+.crec .cr-meta{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--tm);margin-bottom:6px;display:flex;gap:12px}
+.crec .cr-why{font-size:13px;color:var(--t2);line-height:1.55}
+.cpb{background:linear-gradient(135deg,rgba(196,30,58,.04),rgba(11,138,126,.03));border:1px solid var(--ba);border-radius:4px;padding:14px;margin-bottom:14px}
+.cpb .cpl{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.cptags{display:flex;flex-wrap:wrap;gap:5px}
+.cpt{padding:4px 9px;background:rgba(196,30,58,.08);border:1px solid rgba(196,30,58,.15);border-radius:2px;font-size:11.5px;color:var(--red);font-weight:500}
+.ftags{display:flex;flex-wrap:wrap;gap:4px}
+.ftag{padding:4px 8px;background:var(--s2);border:1px solid rgba(13,13,18,.05);border-radius:2px;font-size:11.5px;color:var(--t2)}
+.fi{font-size:12px;color:var(--t1);margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.fid{width:4px;height:4px;border-radius:50%;flex-shrink:0}
+.kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.kpi-item{padding:10px 12px;background:var(--s2);border-radius:3px;border-left:2px solid}
+.kpi-item .ki-metric{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.kpi-item .ki-desc{font-size:12px;color:var(--t2);line-height:1.4}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.fc{border:1px solid var(--b);border-radius:4px;padding:14px;background:#fff}
+.fc .fl{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.fc.cf .fl{color:var(--purple)}.fc.pf .fl{color:var(--blue)}
+.inf-card{background:#fff;border:1px solid var(--b);border-radius:3px;padding:16px;margin-bottom:14px;border-left:2px solid var(--t1)}
+.inf-card .ic-label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--tm);margin-bottom:8px}
+.inf-card p{color:var(--t2);font-size:13px;line-height:1.6}
+.inf-card .ic-accent{font-family:'DM Mono',monospace;font-size:11px;color:var(--red);margin-top:10px;padding-top:10px;border-top:1px solid var(--b)}
+.atn{padding:14px 16px;background:rgba(91,79,207,.04);border:1px solid rgba(91,79,207,.1);border-radius:4px;border-left:2px solid var(--purple);margin-bottom:14px}
+.atn .atl{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--purple);margin-bottom:6px}
+.atn p{font-size:13px;color:var(--t2);line-height:1.6}
+.mn{padding:14px 16px;background:rgba(196,30,58,.03);border-radius:4px;border-left:2px solid var(--red)}
+.mn p{font-size:13px;color:var(--t2);line-height:1.65}.mn strong{color:var(--t1)}
+
+@keyframes fu{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){.sr{grid-template-columns:1fr 1fr}.og{grid-template-columns:1fr}.exp-pan.open{grid-template-columns:1fr}.fg{grid-template-columns:1fr}.kpi-grid{grid-template-columns:1fr}.ro{grid-template-columns:1fr}.mx{padding:0 24px}}
+@media(max-width:600px){.sr{grid-template-columns:1fr}.cbar{flex-direction:column;align-items:flex-start}.mx{padding:0 24px}.sb{font-size:11px;padding:5px 10px}}
+
+/* FRAMER EMBED OVERRIDES — forces vertical stacking */
+.framer-safe-wrapper{display:block!important;width:100%!important;max-width:100%!important;overflow-x:hidden!important;background:var(--bg);color:#0D0D12;font-family:'Manrope',sans-serif;font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.framer-safe-wrapper>*{display:block!important;width:100%!important;max-width:100%!important;flex-shrink:0!important}
+.framer-safe-wrapper .hdr-in{display:flex!important;width:auto!important;max-width:1280px!important}
+.framer-safe-wrapper .sr{display:grid!important;width:auto!important;max-width:none!important}
+.framer-safe-wrapper .og{display:grid!important;width:auto!important;max-width:none!important}
+.framer-safe-wrapper .exp-pan.open{display:grid!important;width:auto!important;max-width:none!important}
+.framer-safe-wrapper .cbar{display:flex!important;width:auto!important;max-width:none!important}
+.framer-safe-wrapper .ppbar{display:flex!important;width:auto!important;max-width:none!important}
+.framer-safe-wrapper .ip{display:flex!important;width:auto!important;max-width:none!important}
+.framer-safe-wrapper .ptrk{display:flex!important;width:auto!important;max-width:none!important}
+.framer-safe-wrapper .fg{display:grid!important;width:auto!important;max-width:none!important}
+.framer-safe-wrapper .kpi-grid{display:grid!important;width:auto!important;max-width:none!important}
+.framer-safe-wrapper .ro{display:grid!important;width:auto!important;max-width:none!important}
+.framer-safe-wrapper .brand{display:flex!important;width:auto!important;max-width:none!important}
+.framer-safe-wrapper .mx{width:auto!important;max-width:1280px!important}
+</style>
+
+<div class="framer-safe-wrapper">
+
+<div class="hdr"><div class="hdr-in">
+  <div class="brand"><div class="brand-ico">C</div><div><div class="brand-sub">Cegid Group &times; Strategic Framework</div><div class="brand-ttl">3D Content Operating System</div></div></div>
+  <button class="btn-r" onclick="resetAll()">&#8635; Reset</button>
+</div></div>
+
+<div class="mx"><div class="intro">
+  <div class="ml"><span>Strategic Content Matrix</span></div>
+  <h2>Audience &times; Avenue &times; &times; <em>Purpose</em></h2>
+  <p>Every intersection generates a strategic content opportunity derived from a single source intelligence asset &mdash; componentised by decision mechanics, capability lenses, and value extraction intent. This is modularity with intent, not repurposing.</p>
+  <button class="exp-tog" onclick="toggleExp()"><span id="expA">&#9656;</span> How the matrix works</button>
+  <div class="exp-pan" id="expP">
+    <div class="ed"><div class="dn">01</div><div class="dt">Dimension 1 &mdash; Audience</div><div class="dd">Four nested layers: Business Function (where demand originates), Industry Vertical (context modifier), Organisation Type (governance, speed, risk), Role/Level (influence pathway). Supports bottom-up operational insight and top-down strategic transformation.</div></div>
+    <div class="ed"><div class="dn">02</div><div class="dt">Dimension 2 &mdash; Avenues of Interest</div><div class="dd">Seven capability lenses defining problem domains. The same insight travels horizontally across avenues without rewriting. Each avenue is a knowledge territory for subject matter expertise.</div></div>
+    <div class="ed"><div class="dn">03</div><div class="dt">Dimension 3 &mdash; Purpose</div><div class="dd">Three tiers of value extraction: Self-Service (individual upskilling at scale), Team (operational performance and ecosystem value), Tailored (strategic decision-making and competitive advantage). Each tier transforms the output's depth, narrative, stakeholder, and KPIs.</div></div>
+  </div>
+</div>
+<div class="pbar"><div class="ptrk" id="progTrack"></div><div class="plbl" id="progLabel">0 / 5 DIMENSIONS SELECTED</div></div>
+</div>
+
+<div class="mx"><div class="mf">
+  <div class="sr">
+    <div class="sc"><div class="cl">Business Function</div><div id="bfB"></div></div>
+    <div class="sc"><div class="cl">Industry Vertical</div><div id="ivB"></div></div>
+    <div class="sc"><div class="cl">Organisation Type</div><div id="otB"></div></div>
+    <div class="sc"><div class="cl">Knowledge Needs</div><div id="knB"></div></div>
+  </div>
+  <div class="cbar"><div class="bl"><span class="dot">&#9672;</span> Capability Avenue</div><div id="capB" style="display:flex;gap:6px;flex-wrap:wrap"></div></div>
+  <div class="ppbar"><div class="bl">Knowledge Purpose</div><div id="purpB" style="display:flex;gap:6px;flex-wrap:wrap"></div></div>
+  <div class="oz">
+    <div class="od" id="outD"><h3>Select all five dimensions to activate the matrix</h3><p>Each dimension transforms the output. Knowledge Needs changes the stakeholder, stakes, and strategic depth. Organisation Type shifts the narrative angle and Cegid's positioning. Try switching between them to see the composition engine at work.</p><div class="odots" id="dots"></div></div>
+    <div class="ol" id="outL"></div>
+  </div>
+</div></div>
+
+</div><!-- /framer-safe-wrapper -->
+
+<script>
+/* ===============================================================
+   DATA MODEL
+   =============================================================== */
+var BF={
+  retail:{l:"Retail",c:"#C41E3A",i:"\u25C8",p:["Cegid Retail","Cegid Retail Store Excellence","Cegid Retail Live Store","Cegid Pulse"]},
+  hcm:{l:"HCM & HR",c:"#0B8A7E",i:"\u25C9",p:["Cegid Talentsoft","Cegid HR","Cegid Peoplenet","Cegid Wittyfit"]},
+  finance:{l:"Finance & ERP",c:"#A8721F",i:"\u25C6",p:["Cegid XRP Flex","Cegid XRP Sprint","Cegid Notilus","Cegid Treasury"]},
+  cpa:{l:"CPA & Accounting",c:"#5B4FCF",i:"\u25C7",p:["Cegid Expert","QuadraExpert","Cegid Loop","Cegid Conciliator"]},
+  smb:{l:"SMB & Entrepreneurs",c:"#2D6A9F",i:"\u25CE",p:["Shine by Cegid","sevDesk by Cegid","EBP by Cegid","Cegid Comp&Ben"]},
+  tax:{l:"Tax & Compliance",c:"#4A8C5C",i:"\u25D0",p:["Cegid Tax Ultimate","Cegid e-Invoicing","Microdata by Cegid","Cegid Digitalisation"]}
+};
+var IV={
+  healthcare:{l:"Healthcare & Pharma",s:["hcm","finance","cpa","tax"]},fashion:{l:"Fashion & Luxury",s:["retail","hcm","finance","smb"]},
+  it:{l:"IT & Cloud Computing",s:["hcm","finance","cpa","smb"]},fmcg:{l:"FMCG & Consumer Goods",s:["retail","finance","cpa","smb"]},
+  manufacturing:{l:"Manufacturing",s:["hcm","finance","cpa","tax"]},realestate:{l:"Real Estate",s:["finance","cpa","tax"]},
+  hospitality:{l:"Hospitality & Travel",s:["retail","hcm","finance","smb"]},publicsector:{l:"Public Sector",s:["hcm","finance","tax"]},
+  finservices:{l:"Financial Services",s:["finance","cpa","tax","smb"]},education:{l:"Education & Research",s:["hcm","finance","smb"]},
+  beauty:{l:"Beauty & Cosmetics",s:["retail","hcm","smb"]},sports:{l:"Sports & Leisure",s:["retail","hcm","smb"]}
+};
+var OT={
+  enterprise:{l:"Enterprise",tr:"High governance \u00B7 Structured \u00B7 Low risk",cm:"Inform",dp:"Strategic & comprehensive",
+    fm:["Executive Briefings","Strategic Roadmaps","Board-Ready Reports","Transformation Frameworks","Benchmark Studies","Industry Whitepapers"],
+    inf:"Top-down mandates driving strategic transformation. C-Suite insight informing BU-level execution. Cegid positions as strategic partner to leadership.",
+    pl:["LinkedIn Thought Leadership","Industry Conference Keynotes","Executive Email Programmes","Gated Whitepaper Portals","Partner Webinar Series","Analyst Relations Briefings"],
+    pos:"enterprise transformation partner to leadership",scl:"organisation-wide",tn:"authoritative, evidence-led, future-facing"},
+  msme:{l:"MSME",tr:"Moderate governance \u00B7 Agile \u00B7 Moderate risk",cm:"Educate / Emote",dp:"Practical & actionable",
+    fm:["Quick-Start Guides","ROI Calculators","Step-by-Step Workflows","Peer Case Studies","Cost-Benefit Templates","Video Tutorials"],
+    inf:"Bottom-up influence through operational insight surfacing upward to leadership for investment decisions.",
+    pl:["YouTube Tutorials","LinkedIn Articles","Industry Newsletters","Community Forums","Social Media Campaigns","Partner Channels"],
+    pos:"practical growth enabler for mid-market teams",scl:"department or function",tn:"practical, peer-relatable, ROI-focused"},
+  startup:{l:"Start-Up",tr:"Low governance \u00B7 Rapid \u00B7 High risk",cm:"Instruct",dp:"Rapid & instructional",
+    fm:["Implementation Sprints","Lean Playbooks","Growth Hack Guides","Tool Comparisons","Quick-Deploy Templates","Founding Team Workshops"],
+    inf:"Horizontal influence across flat structures. Founder-led adoption cascading through small teams. Speed-to-value critical.",
+    pl:["Product Hunt","Startup Communities","Twitter/X Threads","Dev Articles","Podcast Appearances","Demo Days"],
+    pos:"the growth-stage co-pilot that scales with you",scl:"entire company",tn:"direct, lean, speed-oriented"},
+  govnp:{l:"Gov / Non-Profit",tr:"Regulatory \u00B7 Deliberate \u00B7 Very low risk",cm:"Inform / Educate",dp:"Compliant & evidence-based",
+    fm:["Regulatory Compliance Reports","Evidence Reviews","Policy Briefs","Audit Frameworks","Accountability Reports","Procurement Documentation"],
+    inf:"Policy-driven adoption requiring evidence base, stakeholder consensus, and procurement compliance.",
+    pl:["Government Procurement Portals","Public Sector Conferences","Regulatory Bodies","Association Newsletters","RFP Libraries"],
+    pos:"compliant and transparent technology partner",scl:"institutional",tn:"evidence-based, cautious, compliance-first"},
+  cpafirm:{l:"CPA Firm / Practice",tr:"Professional standards \u00B7 Regulated",cm:"Inform / Instruct",dp:"Technical & regulatory",
+    fm:["Technical Practice Guides","Regulatory Digests","Client Advisory Templates","CPE Modules","Efficiency Benchmarks","Tech Roadmaps"],
+    inf:"Partner-led decisions requiring compliance expertise and practice efficiency. Professional body endorsements critical.",
+    pl:["Professional Publications","CPA Conferences","Practice Webinars","Professional Networks","Regulatory Newsletters","Certification Content"],
+    pos:"the accountant's technology backbone",scl:"practice-wide",tn:"technical, precise, regulation-aware"}
+};
+var KN={
+  selfservice:{l:"Self-Service",ti:"Individual upskilling at scale",
+    stakeholder:"Individual contributor or specialist seeking to perform better in their specific role",
+    stakes:"Personal effectiveness, career development, role-specific competence. Low organisational risk \u2014 high individual value.",
+    intent:"Learn, explore, benchmark against peers, discover what's possible",
+    cegidRel:"Cegid as accessible knowledge provider \u2014 building brand awareness and trust before any commercial conversation",
+    proximity:"Distant from purchase decision \u2014 content builds familiarity and positions Cegid in the consideration set for when decisions arise",
+    tone:"Accessible, jargon-lite, discovery-oriented, empowering",
+    kpis:[{m:"Content Downloads",d:"Volume of reports and guides accessed"},{m:"Organic Search Ranking",d:"Visibility for key capability terms"},{m:"Time on Page",d:"Depth of engagement with knowledge"},{m:"Newsletter Signups",d:"Conversion from visitor to subscriber"},{m:"Social Shares",d:"Organic amplification by individuals"},{m:"Resource Centre Returns",d:"Repeat visits indicating ongoing trust"}],
+    depth:"Foundational \u2014 explains what exists, why it matters, and how the individual can apply it within their role. Does not assume strategic context or organisational mandate.",
+    narrative:"Here's what we know \u2014 take it, use it, grow with it.",
+    contentShift:"accessible explainers, benchmark reports, skill-building tutorials, industry trend overviews"},
+  team:{l:"Team / Network",ti:"Operational performance & ecosystem value",
+    stakeholder:"Team lead, department manager, or practice head responsible for collective performance and output quality",
+    stakes:"Team efficiency, cross-functional alignment, operational excellence, knowledge standardisation. Medium organisational risk \u2014 team-level accountability.",
+    intent:"Apply knowledge collaboratively, establish shared standards, improve team workflows, demonstrate value upward to leadership",
+    cegidRel:"Cegid as operational partner \u2014 embedded in how teams work, not just what individuals know",
+    proximity:"Mid-funnel \u2014 team adoption signals organisational interest. Content demonstrates operational value that justifies budget conversations",
+    tone:"Collaborative, operationally specific, metrics-aware, team-empowering",
+    kpis:[{m:"Team Adoption Rate",d:"Percentage of team engaging with shared resources"},{m:"Workflow Efficiency Gains",d:"Measurable time/cost savings from applied knowledge"},{m:"Internal Content Redistribution",d:"How often team leads share content within org"},{m:"Workshop/Webinar Attendance",d:"Active participation in collaborative formats"},{m:"NPS from Internal Stakeholders",d:"Satisfaction scores from teams using Cegid knowledge"},{m:"Pipeline Influence",d:"Content touchpoints appearing in deal progression"}],
+    depth:"Applied \u2014 shows how knowledge translates into team-level operational improvements. Assumes existing domain familiarity. Focuses on implementation, standardisation, and measurable team outcomes.",
+    narrative:"Here's how your team applies this together \u2014 and here's how you prove it worked.",
+    contentShift:"implementation playbooks, team workshop materials, operational benchmarks, shared standards documentation, applied case studies"},
+  tailored:{l:"Tailored / Executive",ti:"Strategic decision-making & competitive advantage",
+    stakeholder:"C-suite executive, VP, or senior decision-maker accountable for strategic direction, investment allocation, and competitive positioning",
+    stakes:"Business model viability, sustainable competitive advantage, market differentiation, innovation culture, regulatory preparedness. High organisational risk \u2014 strategic accountability.",
+    intent:"Inform investment decisions, validate strategic direction, build roadmaps for sustainable advantage, differentiate through innovation, shape organisational culture around AI-readiness",
+    cegidRel:"Cegid as strategic advisor and subject matter expert \u2014 the relationship is consultative, high-trust, and conversion-proximate",
+    proximity:"Close to purchase decision \u2014 content directly informs whether and how to invest in Cegid's ecosystem. Conversion-critical.",
+    tone:"Executive, forward-looking, candid about trade-offs, strategically nuanced",
+    kpis:[{m:"Executive Engagement Rate",d:"C-suite content consumption and response"},{m:"Pipeline Conversion",d:"Content-attributed movement from consideration to decision"},{m:"Deal Velocity",d:"Speed from first engagement to signed contract"},{m:"Strategic Alignment Score",d:"How well content maps to stated enterprise priorities"},{m:"Advisory Session Requests",d:"Inbound demand for bespoke Cegid consultations"},{m:"Competitive Win Rate",d:"Deals won where Cegid content shaped the decision"}],
+    depth:"Strategic \u2014 addresses business model implications, competitive positioning, innovation roadmaps, and sustainable advantage. Assumes executive context. Content is bespoke, high-touch, and directly shapes investment decisions.",
+    narrative:"Here's what this means for your strategy \u2014 and here's the roadmap we'd build together.",
+    contentShift:"executive briefings, bespoke strategic roadmaps, competitive positioning papers, innovation culture frameworks, advisory session prep materials"}
+};
+var CAP={
+  saas:{l:"SaaS Solutions",c:"#C41E3A"},genai:{l:"Generative AI",c:"#5B4FCF"},agentic:{l:"Agentic AI",c:"#7B2CBF"},
+  cx:{l:"Customer Experience",c:"#0B8A7E"},competitive:{l:"Competitive Intelligence",c:"#A8721F"},
+  cloud:{l:"Cloud Management",c:"#2D6A9F"},csr:{l:"CSR & Compliance",c:"#4A8C5C"}
+};
+var PURP=["Informative","Educative","Instructional","Emotive"];
+
+/* ===============================================================
+   VERTICAL CONTEXT
+   =============================================================== */
+var VC={
+  healthcare:{x:"Healthcare demands heightened data privacy (HIPAA/GDPR), patient confidentiality, and regulatory compliance. AI faces EU AI Act high-risk classification.",rk:["Regulatory non-compliance penalties","Patient data breach liability","Clinical workflow disruption","AI bias in health decisions"],op:["Administrative burden reduction","Compliance automation","Predictive workforce planning","Multilingual patient services"]},
+  fashion:{x:"Fashion requires trend-responsive agility, seasonal planning, supply chain visibility, and premium CX. Cegid Retail serves Lacoste and PVH Group across 35+ countries.",rk:["Trend prediction failures","Supply chain opacity","Sustainability scrutiny","Counterfeit proliferation"],op:["AI-driven trend forecasting","Personalised clienteling","Sustainable sourcing intelligence","Global store operations"]},
+  it:{x:"IT demands rapid innovation, infrastructure resilience, security posture, and skills management \u2014 40% of enterprise apps will embed AI agents by end of 2026 (Gartner).",rk:["Technical debt accumulation","Security vulnerabilities","Talent scarcity","Tool proliferation fatigue"],op:["DevOps/AIOps automation","Infrastructure optimisation","Security enhancement","Skills development at scale"]},
+  fmcg:{x:"FMCG requires real-time demand sensing, distribution optimisation, consumer analytics, and rapid market response with AI-enabled predictive shelf management.",rk:["Demand volatility","Distribution disruption","Consumer trend misalignment","Margin compression"],op:["Demand forecasting AI","Route optimisation","Consumer insight generation","Dynamic pricing"]},
+  manufacturing:{x:"Manufacturing needs production planning, quality automation, supply chain resilience, and workforce safety. EU AI regulations add industrial compliance complexity.",rk:["Production downtime","Quality failures","Supply chain disruptions","Safety incidents"],op:["Predictive maintenance AI","Quality automation","Supply chain visibility","Smart factory intelligence"]},
+  realestate:{x:"Real estate requires property management, lease lifecycle automation, financial reporting, and tenant management in volatile rate environments with ESG mandates.",rk:["Market volatility","Regulatory changes","Tenant churn","Interest rate sensitivity"],op:["Portfolio optimisation AI","Lease automation","Predictive market analytics","ESG property compliance"]},
+  hospitality:{x:"Hospitality demands seasonal workforce management, guest personalisation, multi-property operations, revenue management, and cross-border compliance.",rk:["Seasonal demand swings","Staff turnover","Guest satisfaction volatility","Multi-jurisdiction compliance"],op:["Dynamic scheduling","Guest personalisation AI","Revenue optimisation","Operational efficiency"]},
+  publicsector:{x:"Public sector requires strict procurement compliance, transparent governance, citizen service optimisation. EU AI Act applies most stringently here.",rk:["Procurement failures","Data sovereignty breaches","Citizen trust erosion","Budget constraints"],op:["Service digitalisation","Workforce modernisation","Compliance automation","Evidence-based policy"]},
+  finservices:{x:"Financial services demand MiFID II, DORA, Basel compliance, risk intelligence, data protection, and audit trails. AI requires explainability and regulatory approval.",rk:["Regulatory penalties","Data breaches","Model risk/bias","Reputational damage"],op:["Automated compliance","Risk analytics AI","Client advisory intelligence","Reporting automation"]},
+  education:{x:"Education requires faculty talent management, grant administration, student lifecycle management, and institutional compliance under digital transformation pressure.",rk:["Funding uncertainty","Compliance gaps","Talent retention","Tech adoption resistance"],op:["Administrative automation","Faculty development","Grant management AI","Student experience"]},
+  beauty:{x:"Beauty requires omnichannel retail, personalised recommendations, influencer intelligence, and global regulatory compliance for product claims and ingredients.",rk:["Trend volatility","Regulatory complexity","Supply chain demands","Influencer dependency"],op:["AI recommendations","Personalised beauty tech","Global compliance","Social commerce intelligence"]},
+  sports:{x:"Sports requires seasonal operations, event-driven staffing, merchandise retail, membership management, and fan experience across physical and digital touchpoints.",rk:["Seasonal revenue swings","Event logistics","Demand prediction","Engagement volatility"],op:["Dynamic staffing AI","Demand forecasting","Fan personalisation","Membership retention"]}
+};
+
+/* ===============================================================
+   BASE CONTENT \u2014 42 entries (6 BF \u00D7 7 CAP)
+   =============================================================== */
+var BC={
+retail:{
+  saas:{o:"Unified commerce and task management for retail operations. POS modernisation, inventory tracking, omnichannel enablement. Cegid Retail: 15,000+ stores, 55 countries, #1 G2 2025 Retail Task Management.",f:["Omnichannel Strategy","Store Operations Benchmarks","POS Modernisation","Inventory Intelligence","Retail Tech Trends","Store Excellence Cases","Unified Commerce"]},
+  genai:{o:"AI-powered retail through Cegid Pulse \u2014 intelligent agents for store comms, clienteling from purchase history, predictive demand, automated visual merchandising, multilingual CX.",f:["AI Clienteling","Predictive Inventory","Personalisation","Multilingual CX","AI ROI","Visual Merchandising AI","AI Adoption"]},
+  agentic:{o:"Autonomous retail \u2014 agents managing inventory replenishment end-to-end, task orchestration across store networks, agent-powered service resolution, autonomous pricing. 40% of apps embed agents by 2026 (Gartner).",f:["Agentic Commerce","Autonomous Retail","Agent Orchestration","Human-Agent Workflows","Agentic ROI","Agent Governance"]},
+  cx:{o:"Customer experience across online and in-store touchpoints. Journey mapping, behavioural analytics, NPS/CSAT, clienteling, loyalty architecture, experience consistency across 35 countries.",f:["Journey Maps","NPS Benchmarks","Loyalty Frameworks","Clienteling","Conversion Analysis","Omnichannel Audits","Associate Enablement"]},
+  competitive:{o:"Retail tech competitive landscape \u2014 positioning vs Shopify, Dynamics 365 Commerce, Salesforce Commerce Cloud, Oracle Retail. Feature comparisons, pricing, market share, differentiation.",f:["Competitive Landscape","Feature Matrices","Market Share","Pricing Benchmarks","Win/Loss","Differentiation","Analyst Summaries"]},
+  cloud:{o:"Cloud infrastructure for global retail. Multi-region deployment, data sovereignty under GDPR, POS resilience, omnichannel sync, scalable architecture for seasonal peaks.",f:["Cloud Architecture","Data Sovereignty","POS Resilience","Scalability","Security Compliance","Seasonal Scaling"]},
+  csr:{o:"Sustainable retail \u2014 ethical supply chains, carbon reduction, CSRD compliance, circular fashion, responsible AI in retail, consumer sustainability communication.",f:["ESG Reports","Supply Chain Audits","Sustainable Retail","CSRD Compliance","Circular Economy","Green Benchmarks"]}
+},
+hcm:{
+  saas:{o:"Cloud HCM for talent acquisition, payroll, performance, workforce analytics. Cegid Talentsoft serves Lacoste, JCDecaux, PVH \u2014 full employee lifecycle, multi-jurisdiction European compliance.",f:["Talent Acquisition","Payroll Automation","Performance Mgmt","Workforce Analytics","Compliance","HRIS Implementation","Employee Lifecycle"]},
+  genai:{o:"AI-powered HCM \u2014 CV screening, attrition prediction, onboarding automation, sentiment analysis, compliance monitoring, NL payroll queries. Addresses HR's AI trust gap.",f:["AI Screening","Attrition Models","Onboarding Automation","AI Ethics in HR","Sentiment Analysis","AI Training","Responsible AI"]},
+  agentic:{o:"Autonomous HR \u2014 agents managing onboarding across HRIS/payroll/benefits/IT, autonomous payroll exceptions, agent compliance monitoring, multi-agent recruitment. Talentsoft as System of Record for agentic HR.",f:["Agentic HR","Autonomous Onboarding","Multi-Agent Compliance","Agent-Human Workflows","Agentic Payroll","HR Agent Governance"]},
+  cx:{o:"Employee experience \u2014 journey mapping, internal service benchmarking, feedback loops. Cegid Wittyfit for wellbeing, Talentsoft for engagement. Workforce experience as competitive differentiator.",f:["Employee Journeys","EX Satisfaction","Engagement Benchmarks","Feedback Design","Culture Assessment","Wellbeing Programmes"]},
+  competitive:{o:"HR tech landscape \u2014 vs Workday, SAP SuccessFactors, Oracle HCM, ADP, Cornerstone. Cegid: lower setup cost, European compliance, modular subscription, integrated LMS.",f:["Vendor Comparisons","TCO Analysis","Feature Parity","Market Positioning","Analyst Briefings","Win/Loss"]},
+  cloud:{o:"Cloud HR infrastructure \u2014 EU data residency, multi-entity payroll, GDPR compliance, hybrid deployment, secure API integration with third-party HRIS.",f:["Cloud HR Architecture","Data Residency","GDPR Checklists","API Integration","Multi-Entity","Hybrid Cloud"]},
+  csr:{o:"Workforce sustainability \u2014 DEI metrics, EU Pay Transparency Directive, wellbeing, labour compliance, responsible AI governance in HR, gender pay gap remediation.",f:["DEI Dashboards","Pay Transparency","Wellbeing","Labour Compliance","Responsible AI","Pay Gap Analysis"]}
+},
+finance:{
+  saas:{o:"Enterprise finance \u2014 ERP modernisation to Cegid XRP cloud, treasury management, multi-entity consolidation, real-time analytics, regulatory reporting. \u20AC21B French software market opportunity.",f:["ERP Modernisation","Treasury Management","Consolidation","Real-Time Analytics","Regulatory Reporting","Cash Flow"]},
+  genai:{o:"AI finance \u2014 automated transaction categorisation, AP/AR anomaly detection, predictive cash flow, intelligent audit prep, NL queries against ERP data, AI scenario planning.",f:["AI Finance Cases","Cash Flow Prediction","Anomaly Detection","AI Audit Prep","NLP Queries","Scenario Planning"]},
+  agentic:{o:"Autonomous finance \u2014 agents managing invoice processing end-to-end, multi-entity reconciliation, agent-orchestrated month-end close, procurement automation. System of Record \u2192 System of Action.",f:["Agentic Finance","Invoice Automation","Agent Close Process","Financial Governance","SoR-to-SoA","Procurement Agents"]},
+  cx:{o:"Financial client experience \u2014 digital portals, automated reporting, advisory enhancement, retention analytics, communication optimisation.",f:["Client Portals","Automated Reporting","Advisory CX","Stakeholder Experience","Financial NPS"]},
+  competitive:{o:"ERP landscape \u2014 vs SAP S/4HANA, Oracle Cloud ERP, Dynamics 365, Sage X3, Workday Finance. Cegid: modular cloud, European compliance, lower mid-market TCO.",f:["ERP Matrices","TCO Comparisons","Market Share","Migration Analysis","Feature Comparisons","Analyst Summaries"]},
+  cloud:{o:"Cloud finance infrastructure \u2014 multi-jurisdiction tax, SOC 2/ISO 27001, real-time cloud consolidation, disaster recovery, on-premise to Cegid Cloud migration.",f:["Cloud Finance","Tax Infrastructure","Migration","Security","Disaster Recovery","Performance"]},
+  csr:{o:"Financial sustainability \u2014 ESG in financial statements, EU Taxonomy, CSRD, green finance, carbon accounting, double materiality.",f:["ESG Reporting","EU Taxonomy","Carbon Accounting","CSRD Templates","Green Finance","Materiality"]}
+},
+cpa:{
+  saas:{o:"Practice management \u2014 automated bookkeeping, Cegid Loop portals, multi-firm management, tax automation. Expert/QuadraExpert for sole practitioners to 50+ firms. Europe's financial copilot for accountants.",f:["Practice Management","Client Portals","Tax Automation","Multi-Firm","Efficiency Benchmarks","Digital Transformation"]},
+  genai:{o:"AI for accounting \u2014 document classification, data extraction, audit trail analysis, predictive advisory from transaction patterns. Shift from compliance factories to AI-enhanced advisory.",f:["AI Document Processing","Intelligent Extraction","AI Advisory","Practice AI Roadmaps","AI Ethics","Client Communication"]},
+  agentic:{o:"Autonomous accounting \u2014 agents managing tax filing end-to-end, autonomous reconciliation, agent-orchestrated onboarding, multi-step compliance monitoring. Manual \u2192 agent-assisted practice evolution.",f:["Agentic Accounting","Autonomous Filing","Agent Reconciliation","Onboarding Agents","CPA Governance","Automation Roadmaps"]},
+  cx:{o:"Client experience for firms \u2014 digital onboarding, proactive advisory triggers, satisfaction benchmarking, communication management, retention.",f:["Onboarding Journeys","Advisory CX","Satisfaction Benchmarks","Communication Strategy","Retention"]},
+  competitive:{o:"Accounting tech \u2014 vs Sage, QuickBooks, Xero, Pennylane, Silae, Wolters Kluwer. Cegid: practice management depth, French regulatory, Shine/sevDesk SMB extension, e-invoicing.",f:["Competitive Landscape","Feature Matrices","Pricing","Positioning","Adoption Trends","Tech Stacks"]},
+  cloud:{o:"Cloud for practices \u2014 multi-jurisdiction tax data, secure client storage/digital safes, collaborative workspaces, e-invoicing compliance, practice deployment.",f:["Cloud Practice","Secure Documents","E-Invoicing","Migration","Compliance"]},
+  csr:{o:"Ethical accounting \u2014 ESG assurance readiness, ESRS/ISSB standards, preparing for mandatory assurance, responsible AI in audit.",f:["ESG Assurance","Sustainability Standards","Ethical Practice","ESG Enablement","AI Audit Ethics"]}
+},
+smb:{
+  saas:{o:"SMB management \u2014 Shine invoicing, sevDesk bookkeeping, cash flow, expense tracking, growth planning. Cegid's 2025 acquisitions position Europe's leading SMB financial copilot.",f:["Quick-Start Guides","Invoicing","Cash Flow","Growth Templates","Digital-First","Success Stories"]},
+  genai:{o:"Accessible AI for SMBs \u2014 automated invoicing, expense categorisation, transaction insights, conversational queries, simplified adoption for resource-constrained teams.",f:["SMB AI Adoption","Expense Tools","AI Insights","Low-Code AI","Cost-Benefit","AI Explainers"]},
+  agentic:{o:"Agent-first SMB \u2014 autonomous bookkeeping, AI customer follow-up, compliance agents for micro-business, agent-assisted planning. Agentic AI levels the playing field.",f:["Agentic SMB","Autonomous Bookkeeping","Agent Growth","Agent Readiness","Compliance Agents","Agent ROI"]},
+  cx:{o:"CX for growing businesses \u2014 digital-first engagement on SMB budgets, affordable AI personalisation, retention for high-growth, experience competing with enterprise quality.",f:["SMB CX","Budget Personalisation","Retention","Digital Engagement","Feedback Systems","Growth CX"]},
+  competitive:{o:"SMB software \u2014 vs QuickBooks, Xero, Pennylane, FreshBooks, Wave. Cegid via Shine/sevDesk: banking + accounting, European compliance, growth path to enterprise.",f:["Software Comparisons","Pricing","Feature Matrices","Growth Paths","Switch Costs","Integration Maps"]},
+  cloud:{o:"Cloud for SMBs \u2014 zero-IT deployment, data security for small teams, scalable architecture, cost-effective, compliance with minimal admin.",f:["SMB Cloud","Security Essentials","Scalability","Cost Optimisation","Zero-IT","Backup Guides"]},
+  csr:{o:"SMB sustainability \u2014 simplified ESG at SMB scale, green practices, EU compliance, responsible growth.",f:["Sustainability Guides","Green Business","ESG Frameworks","Compliance","Responsible Growth","Carbon Calculators"]}
+},
+tax:{
+  saas:{o:"Tax compliance \u2014 e-invoicing mandates (France 2026, Spain, Italy), automation, multi-jurisdiction, digital transformation. Microdata acquisition expands e-invoicing across Spain.",f:["E-Invoicing","Tax Automation","Multi-Jurisdiction","Regulatory Monitoring","Digital Tax","Country Guides"]},
+  genai:{o:"AI tax \u2014 ML classification, predictive regulatory impact, intelligent compliance monitoring, AI-assisted planning, NL queries against tax codebases.",f:["AI Classification","Predictive Compliance","AI Planning","Regulatory AI","NLP Tax","Monitoring"]},
+  agentic:{o:"Autonomous tax \u2014 agents managing multi-step filing, regulatory tracking (monitor \u2192 analyse \u2192 update), agent audit preparation, compliance agents with escalation. Frontier of autonomous compliance.",f:["Agentic Tax","Autonomous Filing","Regulatory Agents","Tax Governance","Audit Agents","Multi-Jurisdiction Agents"]},
+  cx:{o:"Tax client experience \u2014 digital portals with status tracking, proactive regulatory advisory, automated deadline management, streamlined time-to-file.",f:["Filing Portals","Proactive Advisory","Deadline Management","Communication","Satisfaction"]},
+  competitive:{o:"Tax tech \u2014 vs Avalara, Vertex, Thomson Reuters, Wolters Kluwer. Cegid: French/European regulatory depth, Microdata e-invoicing, broader financial ecosystem.",f:["Tax Matrices","Feature Comparisons","Coverage Maps","Positioning","Integration","Analyst Summaries"]},
+  cloud:{o:"Cloud tax \u2014 SOC 2 secure data, multi-jurisdiction deployment, real-time regulatory updates, compliance-grade audit trails, high-availability for filing deadlines.",f:["Tax Cloud","Security","Multi-Jurisdiction","Regulatory Updates","High-Availability","Audit Trails"]},
+  csr:{o:"Tax transparency \u2014 OECD country-by-country, governance frameworks, tax-ESG intersection, Pillar Two minimum tax, tax's role in sustainability.",f:["Transparency Reports","Governance","Ethical Tax","Pillar Two","Tax-ESG","Country Reports"]}
+}
+};
+
+var TRENDS={
+  saas:"SaaS providers owning strong Systems of Record are among the most natural beneficiaries of the agentic shift (Bain 2025). AI-native companies represent 27% of Sifted's Rising 100. Outcome-based pricing is replacing seat-based models.",
+  genai:"By 2026, GenAI copilots will be in ~80% of enterprise apps (IDC). Per-token reasoning costs are dropping sharply. Organisations demand measurable ROI, not experiments.",
+  agentic:"40% of enterprise apps will embed task-specific AI agents by end of 2026, up from <5% in 2025 (Gartner). Agent market: 46.3% CAGR to $52.6B by 2030. Agents need Systems of Record \u2014 Cegid's strategic advantage.",
+  cx:"By 2028, 90% of B2B buying will be AI agent intermediated (Gartner). SEO/PPC gives way to agent engine optimisation. Hyper-personalisation moves from pilot to production.",
+  competitive:"AI-powered competitive monitoring is standard. Machine-readable product info replaces traditional discovery as agents intermediate $15T+ B2B procurement by 2028.",
+  cloud:"Industry Cloud Platforms reach 70% adoption by end of 2026. Data sovereignty under GDPR/AI Act drives European cloud demand. Cloud is now the compliance and trust layer.",
+  csr:"EU AI Act, CSRD, and ESG mandates create compliance complexity. Double materiality and mandatory assurance transform CSR from voluntary to regulated disclosure."
+};
+
+/* ===============================================================
+   COMPOSITION ENGINE \u2014 Title Generator
+   =============================================================== */
+function genTitles(bf,iv,ot,kn,cap){
+  var bL=BF[bf].l, iL=IV[iv].l, oL=OT[ot].l, cL=CAP[cap].l, kD=KN[kn];
+  var titles=[];
+  // KN-specific title patterns
+  if(kn==='selfservice'){
+    titles=[
+      {t:cL+" for "+bL+" in "+iL+": A Practical Guide",fmt:"Guide / Explainer",why:"Discoverable long-form content targeting practitioners searching for "+cL.toLowerCase()+" applications in their sector."},
+      {t:"Benchmarking "+bL+" Performance: "+iL+" Edition",fmt:"Benchmark Report",why:"Data-driven content that individuals download to compare their performance against sector peers."},
+      {t:"Getting Started with "+cL+" in "+bL+": What You Need to Know",fmt:"Introductory Series",why:"Entry-level content that builds familiarity with Cegid's expertise for professionals early in their learning journey."},
+      {t:iL+" "+bL+" Trends: "+new Date().getFullYear()+" Outlook",fmt:"Trend Report",why:"SEO-optimised trend content that positions Cegid as an informed voice in the "+iL.toLowerCase()+" "+bL.toLowerCase()+" space."}
+    ];
+  } else if(kn==='team'){
+    titles=[
+      {t:"Implementing "+cL+" Across Your "+bL+" Team: A "+oL+" Playbook",fmt:"Implementation Playbook",why:"Operational content that team leads use to roll out "+cL.toLowerCase()+" practices \u2014 demonstrates Cegid's applied expertise."},
+      {t:bL+" "+cL+" Workshop: Building Shared Standards for "+iL,fmt:"Workshop Kit",why:"Collaborative format that embeds Cegid knowledge into team rituals and operational workflows."},
+      {t:"Measuring "+cL+" Impact in "+iL+" "+bL+": Team KPI Framework",fmt:"KPI Framework",why:"Gives managers the metrics they need to justify investment upward \u2014 directly supports budget conversations about Cegid."},
+      {t:"Case Study: How a "+iL+" "+oL+" Transformed "+bL+" with "+cL,fmt:"Applied Case Study",why:"Peer-validated evidence that demonstrates real operational impact \u2014 the most shared content format among team leads."}
+    ];
+  } else {
+    titles=[
+      {t:"Strategic Roadmap: "+cL+" for "+iL+" "+bL+" \u2014 "+oL+" Executive Briefing",fmt:"Executive Briefing",why:"Bespoke strategic document that directly informs C-suite investment decisions about Cegid's capabilities."},
+      {t:"Competitive Positioning Through "+cL+": A "+oL+" Framework for "+iL,fmt:"Strategic Framework",why:"Positions Cegid as a strategic advisor who understands the competitive dynamics specific to this segment."},
+      {t:"Building Innovation Culture in "+iL+" "+bL+": From "+cL+" to Sustainable Advantage",fmt:"Innovation Roadmap",why:"Goes beyond features to address organisational transformation \u2014 the level of conversation that drives enterprise deals."},
+      {t:"Advisory Session: "+cL+" ROI Model for "+iL+" "+oL+" "+bL+" Operations",fmt:"Bespoke Advisory",why:"Conversion-proximate content that moves directly from insight to commercial conversation with Cegid."}
+    ];
+  }
+  return titles;
+}
+
+/* ===============================================================
+   COMPOSITION ENGINE \u2014 Narrative Generator
+   =============================================================== */
+function genNarrative(bf,iv,ot,kn,cap){
+  var bL=BF[bf].l, iL=IV[iv].l, oL=OT[ot].l, cL=CAP[cap].l;
+  var k=KN[kn], o=OT[ot];
+  if(kn==='selfservice'){
+    return "For the individual "+bL.toLowerCase()+" professional in "+iL.toLowerCase()+", "+cL.toLowerCase()+" is a capability to understand and apply \u2014 not a strategy to debate. Content should meet them where they are: curious, time-constrained, and looking for practical knowledge that makes them better at their job. Cegid's role here is the knowledgeable guide, not the vendor. Every piece should leave the reader more competent and more aware that Cegid understands their world.";
+  } else if(kn==='team'){
+    return "For a "+oL.toLowerCase()+" "+bL.toLowerCase()+" team operating in "+iL.toLowerCase()+", "+cL.toLowerCase()+" is an operational capability that needs to work across people, not just for individuals. The content challenge shifts from education to implementation: how does this team adopt, standardise, and measure "+cL.toLowerCase()+" in their specific context? Cegid must demonstrate applied expertise \u2014 not just what's possible, but what works when a real "+iL.toLowerCase()+" "+bL.toLowerCase()+" team with "+o.tr.toLowerCase()+" governance puts it into practice.";
+  } else {
+    return "For "+oL.toLowerCase()+" leadership in "+iL.toLowerCase()+" "+bL.toLowerCase()+", "+cL.toLowerCase()+" is not a feature discussion \u2014 it's a strategic investment decision with implications for competitive positioning, innovation culture, and long-term market differentiation. Content must operate at the level of business model impact: what happens if they invest now, what happens if they don't, and what does the roadmap look like with Cegid as strategic partner. This is where thought leadership converts to pipeline.";
+  }
+}
+
+/* ===============================================================
+   COMPOSITION ENGINE \u2014 Overview Reframe by KN
+   =============================================================== */
+function reframeOverview(baseO,kn,ot,bf,iv,cap){
+  var k=KN[kn],o=OT[ot],bL=BF[bf].l,iL=IV[iv].l,cL=CAP[cap].l;
+  if(kn==='selfservice'){
+    return baseO+" For individual "+bL.toLowerCase()+" professionals in "+iL.toLowerCase()+", this knowledge should be immediately applicable \u2014 explaining what "+cL.toLowerCase()+" capabilities exist, how they work in practice, and what skills the individual needs to leverage them effectively within their role.";
+  } else if(kn==='team'){
+    return baseO+" At the team level within a "+o.l.toLowerCase()+" operating in "+iL.toLowerCase()+", this knowledge must translate into shared operational standards \u2014 how the "+bL.toLowerCase()+" function collectively adopts "+cL.toLowerCase()+" capabilities, measures their impact, and demonstrates value to leadership to justify continued investment.";
+  } else {
+    return baseO+" For "+o.l.toLowerCase()+" decision-makers in "+iL.toLowerCase()+" "+bL.toLowerCase()+", this knowledge operates at the strategic layer \u2014 informing investment allocation, competitive positioning, and organisational readiness for "+cL.toLowerCase()+" transformation. The content must address trade-offs, timelines, and what sustainable advantage looks like.";
+  }
+}
+
+/* ===============================================================
+   STATE & EVENTS
+   =============================================================== */
+var S={bf:'',iv:'',ot:'',kn:'',cap:'',pp:new Set()};
+function sBF(k){S.bf=S.bf===k?'':k;if(S.iv&&S.bf&&IV[S.iv].s.indexOf(S.bf)===-1)S.iv='';render();}
+function sIV(k){S.iv=S.iv===k?'':k;render();}
+function sOT(k){S.ot=S.ot===k?'':k;render();}
+function sKN(k){S.kn=S.kn===k?'':k;render();}
+function sCap(k){S.cap=S.cap===k?'':k;render();}
+function tP(p){S.pp.has(p)?S.pp.delete(p):S.pp.add(p);render();}
+function resetAll(){S={bf:'',iv:'',ot:'',kn:'',cap:'',pp:new Set()};render();window.scrollTo({top:0,behavior:'smooth'});}
+function toggleExp(){var p=document.getElementById('expP'),a=document.getElementById('expA');p.classList.toggle('open');a.textContent=p.classList.contains('open')?'\u25BE':'\u25B8';}
+function h2r(hex){return parseInt(hex.slice(1,3),16)+','+parseInt(hex.slice(3,5),16)+','+parseInt(hex.slice(5,7),16);}
+
+/* ===============================================================
+   RENDER SELECTORS
+   =============================================================== */
+function render(){
+  var h,k,v;
+  h='';for(k in BF){v=BF[k];h+='<button class="sb'+(S.bf===k?' ar':'')+'" onclick="sBF(\''+k+'\')">'+v.l+'</button>';}
+  document.getElementById('bfB').innerHTML=h;
+  h='';var shown=0;for(k in IV){v=IV[k];if(S.bf&&v.s.indexOf(S.bf)===-1)continue;shown++;h+='<button class="sb'+(S.iv===k?' ad':'')+'" onclick="sIV(\''+k+'\')">'+v.l+'</button>';}
+  if(!shown)h='<div style="font-size:11px;color:var(--tm);padding:8px">Select a business function</div>';
+  document.getElementById('ivB').innerHTML=h;
+  h='';for(k in OT){v=OT[k];h+='<button class="sb'+(S.ot===k?' at':'')+'" onclick="sOT(\''+k+'\')">'+v.l+(S.ot===k?'<span class="sd">'+v.tr+'</span>':'')+'</button>';}
+  document.getElementById('otB').innerHTML=h;
+  h='';for(k in KN){v=KN[k];h+='<button class="sb'+(S.kn===k?' ag':'')+'" onclick="sKN(\''+k+'\')">'+v.l+(S.kn===k?'<span class="sd">'+v.ti+'</span>':'')+'</button>';}
+  document.getElementById('knB').innerHTML=h;
+  h='';for(k in CAP){v=CAP[k];var a=S.cap===k;h+='<button class="capb" onclick="sCap(\''+k+'\')" style="'+(a?'background:rgba('+h2r(v.c)+',.10);border-color:rgba('+h2r(v.c)+',.35);color:'+v.c+';font-weight:600':'')+'">'+v.l+'</button>';}
+  document.getElementById('capB').innerHTML=h;
+  h='';for(var i=0;i<PURP.length;i++){var p=PURP[i];h+='<button class="ppb'+(S.pp.has(p)?' a':'')+'" onclick="tP(\''+p+'\')">'+p+'</button>';}
+  document.getElementById('purpB').innerHTML=h;
+  var cnt=(S.bf?1:0)+(S.iv?1:0)+(S.ot?1:0)+(S.kn?1:0)+(S.cap?1:0);
+  h='';for(i=1;i<=5;i++)h+='<div class="pseg'+(i<=cnt?' a':'')+'"></div>';
+  document.getElementById('progTrack').innerHTML=h;
+  document.getElementById('progLabel').textContent=cnt+' / 5 DIMENSIONS SELECTED'+(cnt===5?' \u2014 MATRIX ACTIVE':'');
+  renderOut();
+}
+
+/* ===============================================================
+   RENDER OUTPUT \u2014 THE COMPOSITION ENGINE
+   =============================================================== */
+function renderOut(){
+  var dEl=document.getElementById('outD'),lEl=document.getElementById('outL');
+  if(!S.bf||!S.iv||!S.ot||!S.kn||!S.cap){dEl.style.display='block';lEl.classList.remove('v');return;}
+  dEl.style.display='none';lEl.classList.add('v');
+
+  var base=BC[S.bf][S.cap], vert=VC[S.iv], org=OT[S.ot], needs=KN[S.kn], trend=TRENDS[S.cap];
+  var prods=BF[S.bf].p, capD=CAP[S.cap], bfD=BF[S.bf], ivD=IV[S.iv];
+
+  // Compose
+  var narrative=genNarrative(S.bf,S.iv,S.ot,S.kn,S.cap);
+  var overview=reframeOverview(base.o,S.kn,S.ot,S.bf,S.iv,S.cap);
+  var titles=genTitles(S.bf,S.iv,S.ot,S.kn,S.cap);
+
+  // KN colours
+  var knCol=S.kn==='selfservice'?'#2D6A9F':S.kn==='team'?'#0B8A7E':'#A8721F';
+  var knBg=S.kn==='selfservice'?'rgba(45,106,159,':S.kn==='team'?'rgba(11,138,126,':'rgba(168,114,31,';
+  var proxCol=S.kn==='selfservice'?'background:rgba(45,106,159,.08);color:#2D6A9F':S.kn==='team'?'background:rgba(11,138,126,.08);color:#0B8A7E':'background:rgba(168,114,31,.08);color:#A8721F';
+
+  // Intersection path
+  var tags=[
+    {l:bfD.l,bg:'rgba('+h2r(bfD.c)+',.08)',br:'rgba('+h2r(bfD.c)+',.25)',cl:bfD.c},
+    {l:ivD.l,bg:'rgba(13,13,18,.04)',br:'rgba(13,13,18,.15)',cl:'#48444F'},
+    {l:org.l,bg:'rgba(11,138,126,.06)',br:'rgba(11,138,126,.2)',cl:'#0B8A7E'},
+    {l:needs.l,bg:knBg+'.06)',br:knBg+'.2)',cl:knCol},
+    {l:capD.l,bg:'rgba('+h2r(capD.c)+',.08)',br:'rgba('+h2r(capD.c)+',.25)',cl:capD.c}
+  ];
+  var pathH='<span class="ipl">Intersection</span><span class="ipd"></span>';
+  for(var i=0;i<tags.length;i++){var t=tags[i];pathH+='<span class="ipt" style="background:'+t.bg+';border:1px solid '+t.br+';color:'+t.cl+'">'+t.l+'</span>';if(i<4)pathH+='<span class="ipc">\u00D7</span>';}
+
+  // PURPOSE
+  var purpH='';
+  if(S.pp.size>0){var pa=Array.from(S.pp);purpH='<div style="margin-top:14px;padding:12px 14px;background:rgba(11,138,126,.06);border:1px solid rgba(11,138,126,.1);border-radius:4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="font-family:\'DM Mono\',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)">Purpose Lenses</span>';for(i=0;i<pa.length;i++)purpH+='<span style="padding:3px 8px;background:rgba(11,138,126,.06);border:1px solid rgba(11,138,126,.15);border-radius:2px;font-size:11px;font-family:\'DM Mono\',monospace;color:var(--teal);text-transform:uppercase">'+pa[i]+'</span>';purpH+='<span style="font-size:13px;color:var(--t2)">\u2014 Content shaped to be '+pa.join(', ').toLowerCase()+'.</span></div>';}
+
+  // BUILD OUTPUT HTML
+  var H='<div class="ip">'+pathH+'</div>';
+
+  // NARRATIVE CARD \u2014 top, full-width feel
+  H+='<div class="narr-card"><div class="nc-label">Strategic Narrative \u2014 '+needs.l+' for '+org.l+'</div>';
+  H+='<div class="nc-text">"'+narrative+'"</div>';
+  H+='<div class="nc-sub">Tone: '+org.tn+' \u00B7 Communication intent: '+org.cm+' \u00B7 Content depth: '+needs.contentShift+'</div></div>';
+
+  H+='<div class="og"><div>';
+
+  // STAKEHOLDER
+  H+='<div class="sh g">Stakeholder Profile</div>';
+  H+='<div class="stak"><div class="stak-icon" style="background:'+knBg+'.08)">'+bfD.i+'</div><div class="stak-info">';
+  H+='<div class="si-role">'+needs.stakeholder+'</div>';
+  H+='<div class="si-stakes"><strong>What\'s at stake:</strong> '+needs.stakes+'</div>';
+  H+='<div class="si-prox" style="'+proxCol+'">Decision proximity: '+needs.proximity+'</div>';
+  H+='</div></div>';
+
+  // KNOWLEDGE OVERVIEW \u2014 reframed by KN
+  H+='<div class="sh r">Knowledge Overview</div>';
+  H+='<p class="body-text">'+overview+'</p>';
+
+  // INDUSTRY CONTEXT
+  H+='<div class="box-fill"><div class="bx-label" style="color:var(--gold);font-family:\'DM Mono\',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase">Industry Context \u2014 '+ivD.l+'</div><p class="body-sm">'+vert.x+'</p></div>';
+
+  // RISKS & POTENTIAL
+  H+='<div class="ro">';
+  H+='<div class="rc rk"><div class="rl">Risks</div>';for(i=0;i<vert.rk.length;i++)H+='<div class="ri"><span class="mk" style="color:var(--red)">\u25B2</span>'+vert.rk[i]+'</div>';H+='</div>';
+  H+='<div class="rc op"><div class="rl">Potential</div>';for(i=0;i<vert.op.length;i++)H+='<div class="ri"><span class="mk" style="color:var(--teal)">\u25CF</span>'+vert.op[i]+'</div>';H+='</div></div>';
+
+  // RECOMMENDED CONTENT PIECES
+  H+='<div class="sh p">Recommended Content Pieces</div>';
+  var tColors=[capD.c,knCol,'var(--teal)','var(--gold)'];
+  for(i=0;i<titles.length;i++){
+    var tc=titles[i];
+    H+='<div class="crec" style="border-left-color:'+tColors[i%4]+'">';
+    H+='<div class="cr-title">'+tc.t+'</div>';
+    H+='<div class="cr-meta"><span>'+tc.fmt+'</span><span>'+needs.l+' tier</span></div>';
+    H+='<div class="cr-why">'+tc.why+'</div></div>';
+  }
+
+  // PRODUCTS
+  H+='<div class="cpb"><div class="cpl">Relevant Cegid Products</div><div class="cptags">';
+  for(i=0;i<prods.length;i++)H+='<span class="cpt">'+prods[i]+'</span>';
+  H+='</div></div>';
+
+  // AI TRENDS
+  H+='<div class="atn"><div class="atl">Market Intelligence \u2014 '+capD.l+'</div><p>'+trend+'</p></div>';
+
+  H+=purpH;
+
+  // MODULARITY
+  H+='<div class="mn"><p><strong>Modularity principle:</strong> This intersection\'s intelligence asset is componentised \u2014 not rewritten. The same core insight serves all three knowledge tiers with different depth, framing, and intent. Switch between Self-Service, Team, and Tailored to see how the output transforms.</p></div>';
+
+  H+='</div><div>'; // RIGHT COLUMN
+
+  // KNOWLEDGE NEEDS DEPTH CARD
+  H+='<div class="box box-accent" style="border-left-color:'+knCol+'"><div class="bx-label" style="color:'+knCol+'">'+needs.l+' \u2014 Strategic Depth</div>';
+  H+='<p class="body-sm" style="margin-bottom:8px"><strong>Intent:</strong> '+needs.intent+'</p>';
+  H+='<p class="body-sm" style="margin-bottom:8px"><strong>Cegid\'s role:</strong> '+needs.cegidRel+'</p>';
+  H+='<p class="body-sm"><strong>Content character:</strong> '+needs.depth+'</p></div>';
+
+  // FEATURES
+  H+='<div class="box"><div class="bx-label" style="color:var(--tm);font-family:\'DM Mono\',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase">Content Features</div><div class="ftags">';
+  for(i=0;i<base.f.length;i++)H+='<span class="ftag">'+base.f[i]+'</span>';
+  H+='</div></div>';
+
+  // KPIs
+  H+='<div class="sh b">Impact KPIs \u2014 '+needs.l+'</div>';
+  H+='<div class="kpi-grid">';
+  for(i=0;i<needs.kpis.length;i++){
+    var kpi=needs.kpis[i];
+    H+='<div class="kpi-item" style="border-left-color:'+knCol+'"><div class="ki-metric" style="color:'+knCol+'">'+kpi.m+'</div><div class="ki-desc">'+kpi.d+'</div></div>';
+  }
+  H+='</div>';
+
+  // FORMATS & PLATFORMS
+  H+='<div class="fg">';
+  H+='<div class="fc cf"><div class="fl">Content Formats</div>';
+  for(i=0;i<Math.min(org.fm.length,5);i++)H+='<div class="fi"><span class="fid" style="background:var(--purple)"></span>'+org.fm[i]+'</div>';
+  H+='</div>';
+  H+='<div class="fc pf"><div class="fl">Distribution Platforms</div>';
+  for(i=0;i<Math.min(org.pl.length,5);i++)H+='<div class="fi"><span class="fid" style="background:var(--blue)"></span>'+org.pl[i]+'</div>';
+  H+='</div></div>';
+
+  // INFLUENCE PATHWAY
+  H+='<div class="inf-card"><div class="ic-label">Influence Pathway</div><p>'+org.inf+'</p><div class="ic-accent">Communication \u2192 '+org.cm+' \u00B7 Scale \u2192 '+org.scl+' \u00B7 Positioning \u2192 Cegid as '+org.pos+'</div></div>';
+
+  H+='</div></div>'; // close grid
+
+  lEl.innerHTML=H;
+  lEl.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+(function(){var d=document.getElementById('dots'),h='';for(var i=0;i<28;i++){h+='<span style="height:'+(5+Math.floor(Math.random()*32))+'px;opacity:'+(0.15+Math.random()*0.45).toFixed(2)+'"></span>';}d.innerHTML=h;})();
+
+render();
+</script>
